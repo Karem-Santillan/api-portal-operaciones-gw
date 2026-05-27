@@ -1,0 +1,31 @@
+server:
+  port: 8086
+  servlet:
+    contextPath: /api-portal-operaciones-gw
+eureka:
+  client:
+    enabled: false
+spring:
+  main:
+    web-application-type: reactive
+  application:
+    name: api-portal-operaciones-gw
+  cloud:
+    config:
+      enabled: false
+      import-check:
+        enabled: false
+    logging:
+      level:
+        org.springframework.cloud.gateway: DEBUG
+        reactor.netty.http.client: DEBUG
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: "*"
+      endpoint:
+        health:
+          show-details: always
+  default-filters:
+    - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin, RETAIN_FIRST

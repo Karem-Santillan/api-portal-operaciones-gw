@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-portal-operaciones-gw
+  namespace: portal-operaciones
+spec:
+  selector:
+    matchLabels:
+      app: api-portal-operaciones-gw
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: api-portal-operaciones-gw
+    spec:
+      containers:
+        - name: api-portal-operaciones-gw
+          image: 192.168.100.161:5001/api-portal-operaciones-gw:development
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8086
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8086
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8086
